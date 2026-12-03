@@ -8,7 +8,7 @@ buildscript {
 		gradlePluginPortal()
 	}
 	dependencies {
-		classpath "net.fabricmc:fabric-loom:1.15.5"
+		classpath "net.fabricmc:fabric-loom:1.17.21"
 	}
 }
 
@@ -35,7 +35,10 @@ base {
 
 repositories {
 	maven {
-		url "https://masa.dy.fi/maven"
+		url = "https://libraries.minecraft.net/"
+	}
+	maven {
+		url = "https://masa.dy.fi/maven"
 	}
 	mavenCentral()
 }
@@ -112,5 +115,20 @@ if (!isModern) {
 	tasks.named("remapSourcesJar") {
 		archiveBaseName = "carpet-trencher-addition"
 		archiveVersion = "${project.version}+mc${project.findProperty("game_version")}"
+	}
+}
+
+def modJarTask = isModern ? tasks.named("jar") : tasks.named("remapJar")
+
+tasks.register("copyModJar", Copy) {
+	def modJarFile = modJarTask.get().archiveFile.get().asFile
+
+	from(modJarFile)
+	into(rootProject.layout.buildDirectory.dir("libs"))
+
+	doFirst {
+		if (!modJarFile.exists()) {
+			throw new GradleException("Mod JAR does not exist: ${modJarFile}")
+		}
 	}
 }
