@@ -9,7 +9,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.ExplosionDamageCalculator;
 import net.minecraft.world.level.block.state.BlockState;
@@ -24,6 +23,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.*;
+
+//? if <= 26.3 {
+import net.minecraft.world.entity.player.Player;
+//? }
 
 //? if <= 1.21.10 {
 import net.minecraft.Util;
@@ -59,9 +62,12 @@ public abstract class ServerExplosionMixin implements ServerExplosionAccess {
 
     @Shadow @Final private float radius;
     @Shadow @Final private ExplosionDamageCalculator damageCalculator;
-    @Shadow @Final private Map<Player, Vec3> hitPlayers;
     @Shadow @Final private Entity source;
     @Shadow @Final private DamageSource damageSource;
+
+    //? if <= 26.3 {
+    @Shadow @Final private Map<Player, Vec3> hitPlayers;
+    //? }
 
     //? if >= 1.21.2 {
     @Shadow @Final private ServerLevel level;
@@ -266,10 +272,12 @@ public abstract class ServerExplosionMixin implements ServerExplosionAccess {
         return this.damageSource;
     }
 
+    //? if <= 26.3 {
     @Override
     public Map<Player, Vec3> cta$getHitPlayers() {
         return this.hitPlayers;
     }
+    //? }
 
     //? if >= 1.21.2 {
     @Override

@@ -3,9 +3,11 @@ package com.carpet.trencher.addition.tick;
 import com.carpet.trencher.addition.network.tick.TntRemovedPayload;
 import com.carpet.trencher.addition.network.tick.TntTickingPayload;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.item.PrimedTnt;
+import net.minecraft.world.level.Level;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -80,6 +82,27 @@ public final class TntTickingManager {
         for (ServerPlayer player : level.players()) {
             ServerPlayNetworking.send(player, payload);
         }
+    }
+
+    public static void sendSnapshot(ServerPlayer player) {
+        //? if >= 1.21.6 {
+        ServerLevel level = player.level();
+        //? } else {
+        /*
+        if (!(player.level() instanceof ServerLevel level)) {
+            return;
+        }
+        */
+        //? }
+        WorldTickState state = WORLDS.get(level);
+        ResourceKey<Level> dimension = level.dimension();
+
+        if (state == null) {
+            return;
+        }
+
+        TntTickingPayload payload = new TntTickingPayload(dimension, new HashMap<>(state.cache));
+        ServerPlayNetworking.send(player, payload);
     }
 
 }

@@ -7,8 +7,8 @@
   "carpet.rule.tntInitialXVelocity.name": "Set TNT initial X velocity",
   "carpet.rule.tntInitialXVelocity.desc": "Sets TNT initial X velocity component, -1 for vanilla",
 
-  "carpet.rule.disableAmethystWaterGrowth.name": "Disable amethyst bud growth in water",
-  "carpet.rule.disableAmethystWaterGrowth.desc": "Prevents amethyst buds from growing into water",
+  "carpet.rule.waterWallAmethystProtection.name": "Water Wall Amethyst Protection",
+  "carpet.rule.waterWallAmethystProtection.desc": "Prevents amethyst buds from growing into water",
 
   "carpet.rule.waterWallLavaProtection.name": "Water Wall Lava Protection",
   "carpet.rule.waterWallLavaProtection.desc": "Prevents lava from generating cobblestone/obsidian when a waterlogged stair (bottom face exposed) is present 1 or 2 blocks above.",
@@ -17,7 +17,7 @@
   "carpet.rule.explosionRayInit.desc": "Fixed multiplier for explosion ray initial strength. Range: 0 to 50 (vanilla default is a random value between 0.7 and 1.3). Set to any value outside this range to use vanilla behavior",
 
   "carpet.rule.optimizeTntPushEntity.name": "Optimized Explosion Entity Pushing",
-  "carpet.rule.optimizeTntPushEntity.desc": "Optimizes explosion calculations for large numbers of overlapping TNT and living entities",
+  "carpet.rule.optimizeTntPushEntity.desc": "Optimizes explosion calculations for large numbers of overlapping TNT and wind charges",
 
   "carpet.rule.optimizeExplosionItems.name": "Optimize Explosion Items Drop",
   "carpet.rule.optimizeExplosionItems.desc": "Optimizes the item merging process when explosions generate large amounts of item drops",
@@ -25,6 +25,6 @@
   "carpet.rule.anvilWallProtection.name": "Anvil Wall Protection",
   "carpet.rule.anvilWallProtection.desc": "Prevent anvils in an anvil wall from falling",
 
-  "carpet.rule.optimizeExplosion.name": "Explosion Optimization",
-  "carpet.rule.optimizeExplosion.desc": "Optimizes explosion ray calculations"
+  "carpet.rule.waterWallBlueIceProtection.name": "Water Wall Blue Ice Protection",
+  "carpet.rule.waterWallBlueIceProtection.desc": "Prevents water from turning into brittle ice when it comes into contact with blue ice."
 }

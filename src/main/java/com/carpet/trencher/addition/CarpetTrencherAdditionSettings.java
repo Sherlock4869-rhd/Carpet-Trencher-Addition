@@ -20,7 +20,7 @@ public class CarpetTrencherAdditionSettings {
     @Rule(
             categories = {CTA, FEATURE}
     )
-    public static boolean disableAmethystWaterGrowth = false;
+    public static boolean waterWallAmethystProtection = false;
 
     @Rule(
             categories = {CTA, FEATURE}
@@ -49,9 +49,12 @@ public class CarpetTrencherAdditionSettings {
     )
     public static boolean anvilWallProtection = false;
 
+    //? if >= 26.4 {
+    /*
     @Rule(
-            categories = {CTA, TNT, OPTIMIZATION}
+            categories = {CTA, FEATURE}
     )
-    public static boolean optimizeExplosion = false;
-
+    public static boolean waterWallBlueIceProtection = false;
+    */
+    //? }
 }

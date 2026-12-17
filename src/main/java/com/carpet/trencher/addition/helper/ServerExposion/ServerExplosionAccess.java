@@ -2,14 +2,15 @@ package com.carpet.trencher.addition.helper.ServerExposion;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ExplosionDamageCalculator;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.phys.Vec3;
 
-//? if >= 1.21.2 {
+//? if <= 26.3 {
+import net.minecraft.world.entity.player.Player;
+//? }
 
-//? } else {
+//? if <= 1.21.2 {
 /*
 import net.minecraft.world.level.Level;
 */
@@ -28,7 +29,9 @@ public interface ServerExplosionAccess {
 
     DamageSource cta$getDamageSource();
 
+    //? if <= 26.3 {
     Map<Player, Vec3> cta$getHitPlayers();
+    //? }
 
     //? if >= 1.21.2 {
     ServerLevel cta$getLevel();

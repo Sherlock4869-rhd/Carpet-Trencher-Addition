@@ -14,6 +14,13 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+//? if >= 26.4 {
+/*
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.Blocks;
+*/
+//? }
+
 @Mixin(LiquidBlock.class)
 public abstract class LiquidBlockMixin {
 
@@ -22,17 +29,40 @@ public abstract class LiquidBlockMixin {
             at = @At("HEAD"),
             cancellable = true
     )
-    private void onShouldSpreadLiquid(Level level, BlockPos blockPos, BlockState blockState, CallbackInfoReturnable<Boolean> cir) {
+    private void waterWallLavaProtection(Level level, BlockPos pos, BlockState blockState, CallbackInfoReturnable<Boolean> cir) {
         if (!CarpetTrencherAdditionSettings.waterWallLavaProtection) {
             return;
         }
         if (!blockState.getFluidState().is(FluidTags.LAVA)) {
             return;
         }
-        if (isValidWaterloggedStair(level.getBlockState(blockPos.above())) || isValidWaterloggedStair(level.getBlockState(blockPos.above(2)))) {
+        if (isValidWaterloggedStair(level.getBlockState(pos.above())) || isValidWaterloggedStair(level.getBlockState(pos.above(2)))) {
             cir.setReturnValue(true);
         }
     }
+
+    //? if >= 26.4 {
+    /*
+    @Inject(
+            method = "shouldSpreadLiquid",
+            at = @At("HEAD"),
+            cancellable = true
+    )
+    private void waterWallBlueIceProtection(Level level, BlockPos pos, BlockState blockState, CallbackInfoReturnable<Boolean> cir) {
+        if (!CarpetTrencherAdditionSettings.waterWallBlueIceProtection) {
+            return;
+        }
+        if (!blockState.getFluidState().is(FluidTags.WATER)) {
+            return;
+        }
+        for (Direction direction : Direction.Plane.HORIZONTAL) {
+            if (level.getBlockState(pos.relative(direction)).is(Blocks.BLUE_ICE)) {
+                cir.setReturnValue(true);
+            }
+        }
+    }
+    */
+    //? }
 
     @Unique
     private static boolean isValidWaterloggedStair(BlockState state) {

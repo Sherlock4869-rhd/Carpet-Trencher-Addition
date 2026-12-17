@@ -4,6 +4,7 @@ import carpet.CarpetExtension;
 import carpet.CarpetServer;
 import com.carpet.trencher.addition.commands.CTACommand;
 import com.carpet.trencher.addition.commands.track.TrackManager;
+import com.carpet.trencher.addition.tick.TntTickingManager;
 import com.google.common.reflect.TypeToken;
 import com.google.gson.Gson;
 import com.mojang.brigadier.CommandDispatcher;
@@ -53,6 +54,11 @@ public class CarpetTrencherAdditionServer implements CarpetExtension {
     public void registerCommands(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext commandBuildContext
     ) {
         CTACommand.register(dispatcher);
+    }
+
+    @Override
+    public void onPlayerLoggedIn(ServerPlayer player) {
+        TntTickingManager.sendSnapshot(player);
     }
 
     @Override

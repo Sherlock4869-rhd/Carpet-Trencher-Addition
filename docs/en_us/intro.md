@@ -6,12 +6,26 @@
 
 **Tip: Use `Ctrl+F` to quickly find the rule you need**
 
-### Disable Amethyst Bud Growth in Water (`disableAmethystWaterGrowth`)
+### Water Wall Amethyst Protection (`waterWallAmethystProtection`)
 
 Prevents amethyst buds from growing into full water blocks.
 
 &emsp;- Type: `boolean`
+
 &emsp;- Default value: `false`
+
+&emsp;- Categories: `CTA`, `FEATURE`
+
+---
+
+### Water Wall Blue Ice Protection (`waterWallBlueIceProtection`)
+
+&emsp;Prevents water from turning into brittle ice when it comes into contact with blue ice.
+
+&emsp;- Type: `boolean`
+
+&emsp;- Default value: `false`
+
 &emsp;- Categories: `CTA`, `FEATURE`
 
 ---
@@ -21,7 +35,9 @@ Prevents amethyst buds from growing into full water blocks.
 Prevents lava from generating cobblestone/obsidian when a waterlogged stair (bottom face exposed) is present 1 or 2 blocks above.
 
 &emsp;- Type: `boolean`
+
 &emsp;- Default value: `false`
+
 &emsp;- Categories: `CTA`, `FEATURE`
 
 ---
@@ -40,17 +56,19 @@ Prevents lava from generating cobblestone/obsidian when a waterlogged stair (bot
 
 ### Explosion Ray Initial Strength (`explosionRayInit`)
 
-&emsp;Fixed multiplier for explosion ray initial strength. Range: 0 to 16 (vanilla default is a random value between 0.7 and 1.3). Set to any value outside this range to use vanilla behavior
+&emsp;Fixed multiplier for explosion ray initial strength. Range: 0 to 50 (vanilla default is a random value between 0.7 and 1.3). Set to any value outside this range to use vanilla behavior
 
 &emsp;- Type: `double`
+
 &emsp;- Default: `-1.0`
+
 &emsp;- Category: `CTA`, `FEATURE`
 
 ---
 
 ### Optimize Explosion Entity Pushing (`optimizeTntPushEntity`)
 
-Optimizes explosion calculations for large numbers of overlapping TNT and living entities
+Optimizes explosion calculations for large numbers of overlapping TNT and wind charges
 
 - Type: `boolean`
 
@@ -77,7 +95,9 @@ Optimizes the item merging process when explosions generate large amounts of ite
 Prevents TNT from generating with initial momentum values that can cause it to become stuck inside block collision boxes.
 
 &emsp;- Type: `boolean`
+
 &emsp;- Default value: `false`
+
 &emsp;- Categories: `CTA`, `FEATURE`
 
 ---
@@ -88,7 +108,9 @@ Sets the initial X-axis velocity of TNT.
 The value must be between `-0.02` and `0.02`. Set it to `-1` to use the vanilla default behavior.
 
 &emsp;- Type: `double`
+
 &emsp;- Default value: `-1.0`
+
 &emsp;- Categories: `CTA`, `FEATURE`
 
 ---

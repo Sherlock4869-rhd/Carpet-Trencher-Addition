@@ -2,7 +2,6 @@ package com.carpet.trencher.addition.helper.ServerExposion;
 
 import carpet.CarpetSettings;
 import com.carpet.trencher.addition.compat.TisCompat;
-import com.carpet.trencher.addition.rules.optimizeTnt.LivingEntityPushCache;
 import com.carpet.trencher.addition.rules.optimizeTnt.TntPushCache;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -25,6 +24,13 @@ import net.minecraft.world.level.ExplosionDamageCalculator;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+
+//? if >= 26.4 {
+/*
+import net.minecraft.network.protocol.game.ClientboundAddEntityMotionPacket;
+import net.minecraft.server.level.ServerPlayer;
+*/
+//? }
 
 //? if <= 1.21.10 {
 import net.minecraft.world.entity.projectile.windcharge.AbstractWindCharge;
@@ -52,7 +58,10 @@ public final class ServerExplosionHelper {
     private final ExplosionDamageCalculator damageCalculator;
     private final Entity source;
     private final DamageSource damageSource;
+
+    //? if <= 26.3 {
     private final Map<Player, Vec3> hitPlayers;
+    //? }
 
     //? if >= 1.21.2 {
     private final ServerLevel level;
@@ -72,8 +81,11 @@ public final class ServerExplosionHelper {
         this.damageCalculator = explosion.cta$getDamageCalculator();
         this.source = explosion.cta$getSource();
         this.damageSource = explosion.cta$getDamageSource();
-        this.hitPlayers = explosion.cta$getHitPlayers();
         this.level = explosion.cta$getLevel();
+
+        //? if <= 26.3 {
+        this.hitPlayers = explosion.cta$getHitPlayers();
+        //? }
 
         //? if >= 1.21.2 {
         this.center = explosion.cta$getCenter();
@@ -105,7 +117,6 @@ public final class ServerExplosionHelper {
 
         TntPushCache tntCache = new TntPushCache();
         TntPushCache windChargeCache = new TntPushCache();
-        LivingEntityPushCache livingEntityCache = new LivingEntityPushCache();
 
         for (Entity entity : level.getEntities(this.source, new AABB( x0, y0, z0, x1, y1, z1))) {
 
@@ -134,8 +145,6 @@ public final class ServerExplosionHelper {
                         optimizeTnt(tnt, distance, center, tntCache);
                 case AbstractWindCharge abstractWindCharge ->
                         optimizeProjectile(abstractWindCharge, distance, center, windChargeCache);
-                case LivingEntity livingEntity when !(entity instanceof Player) ->
-                        optimizeLivingEntity(livingEntity, distance, center, livingEntityCache);
                 default ->
                         optimizeEntity(entity, distance, center);
                 }
@@ -175,30 +184,10 @@ public final class ServerExplosionHelper {
         projectile.onExplosionHit(this.source);
     }
 
-    private void optimizeLivingEntity(LivingEntity livingEntity, double distance, Vec3 center, LivingEntityPushCache livingEntityPushCache) {
-
-        LivingEntityPushCache.CacheValue value = livingEntityPushCache.get(livingEntity);
-
-        if (value == null) {
-            value = calculateExplosionResult(livingEntity, distance, center);
-            livingEntityPushCache.put(livingEntity, value);
-        }
-
-        float damage = value.damage();
-        Vec3 push = value.push();
-
-        if (damage > 0.0F) {
-            damageEntity(livingEntity, damage);
-        }
-
-        applyKnockback(livingEntity, push);
-        livingEntity.onExplosionHit(this.source);
-
-    }
 
     private void optimizeEntity(Entity entity, double distance, Vec3 center) {
-        LivingEntityPushCache.CacheValue value = calculateExplosionResult(entity, distance, center);
-        if (value.damage() > 0.0F) {
+        ExplosionResult value = calculateExplosionResult(entity, distance, center);
+        if (value.shouldHurt()) {
             damageEntity(entity, value.damage());
         }
         applyKnockback(entity, value.push());
@@ -207,18 +196,28 @@ public final class ServerExplosionHelper {
 
     }
 
-    private LivingEntityPushCache.CacheValue calculateExplosionResult(Entity entity, double distance, Vec3 center) {
+    private ExplosionResult calculateExplosionResult(Entity entity, double distance, Vec3 center) {
         Vec3 entityOrigin = entity.getEyePosition();
         Vec3 direction = entityOrigin.subtract(center).normalize();
 
         boolean shouldDamage = shouldDamageEntity(entity);
+
+        //? if <= 26.3 {
+        boolean canDamage = shouldDamage;
+        //? } else {
+        /*
+        boolean canDamage =
+                shouldDamage && (this.source == null || this.source.doTeamsAllowDamage(entity));
+        */
+        //? }
+
         float multiplier = this.damageCalculator.getKnockbackMultiplier(entity);
 
         float exposure = !shouldDamage && multiplier == 0.0F
                 ? 0.0F
                 : getSeenPercent(center, entity);
 
-        float damage = shouldDamage
+        float damage = canDamage
                 ? getEntityDamageAmount(entity, exposure)
                 : 0.0F;
 
@@ -230,7 +229,7 @@ public final class ServerExplosionHelper {
 
         Vec3 push = direction.scale(knockbackPower);
 
-        return new LivingEntityPushCache.CacheValue(push, damage);
+        return new ExplosionResult(push, damage, canDamage);
     }
 
     private Vec3 getExplosionCenter() {
@@ -295,7 +294,21 @@ public final class ServerExplosionHelper {
     }
 
     private void applyKnockback(Entity entity, Vec3 knockback) {
-        //? if >= 1.21.2 {
+        //? if >= 26.4 {
+        /*
+        if (entity.getControllingPassengerOrSelf() instanceof ServerPlayer serverPlayer) {
+            serverPlayer.connection.send(
+                    new ClientboundAddEntityMotionPacket(entity.getId(), knockback)
+            );
+
+            if (entity.canSimulateMovement()) {
+                entity.pushFromExplosion(knockback);
+            }
+        } else {
+            entity.pushFromExplosion(knockback);
+        }
+        */
+        //? } else if >= 1.21.2 {
         entity.push(knockback);
         //? } else {
         /*
@@ -309,25 +322,19 @@ public final class ServerExplosionHelper {
         //? if >= 1.21.2 {
         if (isRedirectableProjectile(entity) && entity instanceof Projectile projectile) {
             projectile.setOwner(this.damageSource.getEntity());
-        } else if (
+        }
+        //? }
+
+        //? if <= 26.3 {
+        if (
                 entity instanceof Player player
                         && !player.isSpectator()
                         && (!player.isCreative() || player.getAbilities().flying)
         ) {
             this.hitPlayers.put(player, knockback);
         }
-
-        //? } else {
-        /*
-        if (
-                entity instanceof Player player
-                && !player.isSpectator()
-                && (!player.isCreative() || player.getAbilities().flying)
-        ) {
-            this.hitPlayers.put(player, knockback);
-        }
-        */
         //? }
+
     }
 
     private boolean isRedirectableProjectile(Entity entity) {
@@ -360,7 +367,7 @@ public final class ServerExplosionHelper {
         }
     }
 
-    public static int cta$addOrAppendStack(
+    private static int cta$addOrAppendStack(
             Map<Integer, ServerExplosionHelper.cta$StackCollector> linkedItemMap,
             Map<Item, Map<Integer, ServerExplosionHelper.cta$StackCollector>> itemMap,
             ItemStack itemStack,
@@ -397,16 +404,20 @@ public final class ServerExplosionHelper {
         return index;
     }
 
-    public static class cta$StackCollector {
-        public final BlockPos pos;
-        public ItemStack stack;
+    private record ExplosionResult(Vec3 push, float damage, boolean shouldHurt) {
+
+    }
+
+    private static class cta$StackCollector {
+        private final BlockPos pos;
+        private ItemStack stack;
 
         cta$StackCollector(BlockPos blockPos, ItemStack itemStack) {
             this.pos = blockPos;
             this.stack = itemStack;
         }
 
-        public void tryMerge(ItemStack itemStack) {
+        private void tryMerge(ItemStack itemStack) {
             if (ItemEntity.areMergable(this.stack, itemStack)) {
                 this.stack = ItemEntity.merge(this.stack, itemStack, 16);
             }

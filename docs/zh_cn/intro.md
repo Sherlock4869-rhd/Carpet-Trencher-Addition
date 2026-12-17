@@ -6,9 +6,21 @@
 
 **提示：可以使用 `Ctrl+F` 快速查找自己想要的规则**
 
-### 禁止紫水晶芽在水中生长 (`disableAmethystWaterGrowth`)
+### 水墙防紫水晶(`waterWallAmethystProtection`)
 
 &emsp;阻止紫水晶芽长入满格的水中
+
+&emsp;- 类型: `boolean`
+
+&emsp;- 默认值: `false`
+
+&emsp;- 分类: `CTA`, `FEATURE`
+
+---
+
+### 水墙防蓝冰(`waterWallBlueIceProtection`)
+
+&emsp;阻止水碰到蓝冰生成脆冰
 
 &emsp;- 类型: `boolean`
 
@@ -44,7 +56,7 @@
 
 ### 爆炸射线初始强度 (`explosionRayInit`)
 
-&emsp;固定设置爆炸射线初始强度倍率。取值范围 0 到 16（原版为 0.7 到 1.3 之间的随机值），设为其他值则使用原版随机行为
+&emsp;固定设置爆炸射线初始强度倍率。取值范围 0 到 50（原版为 0.7 到 1.3 之间的随机值），设为其他值则使用原版随机行为
 
 &emsp;- 类型: `double`
 
@@ -56,7 +68,7 @@
 
 ### 优化爆炸推进实体 (`optimizeTntPushEntity`)
 
-&emsp;优化爆炸对大量重叠TNT以及生物实体的计算
+&emsp;优化爆炸对大量重叠TNT以及风弹的计算
 
 &emsp;- 类型: `boolean`
 

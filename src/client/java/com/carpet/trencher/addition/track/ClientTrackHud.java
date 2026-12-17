@@ -23,9 +23,13 @@ public final class ClientTrackHud {
 
     //? if <= 1.21.11 {
     public static void render(GuiGraphics graphics, DeltaTracker deltaTracker) {
-    //? } else {
+    //? } elif <= 26.3 {
     /*
     public static void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+    */
+    //? } else {
+    /*
+    public static void render(GuiGraphicsExtractor graphics) {
     */
     //? }
 

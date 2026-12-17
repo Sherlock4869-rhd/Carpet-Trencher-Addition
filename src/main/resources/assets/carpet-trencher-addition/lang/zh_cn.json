@@ -7,8 +7,8 @@
   "carpet.rule.tntInitialXVelocity.name": "设置TNT初速度x分量",
   "carpet.rule.tntInitialXVelocity.desc": "设置TNT的x方向初速度，取值在-0.02到0.02之间，设为其余值即为原版默认情况",
 
-  "carpet.rule.disableAmethystWaterGrowth.name": "禁止紫水晶芽在水中生长",
-  "carpet.rule.disableAmethystWaterGrowth.desc": "阻止紫水晶芽长入满格的水中",
+  "carpet.rule.waterWallAmethystProtection.name": "水墙防紫水晶",
+  "carpet.rule.waterWallAmethystProtection.desc": "阻止紫水晶芽长入满格的水中",
 
   "carpet.rule.waterWallLavaProtection.name": "水墙防岩浆",
   "carpet.rule.waterWallLavaProtection.desc": "防止岩浆在上方一格或两格内有含水楼梯且下表面为完整面时生成圆石或黑曜石",
@@ -17,7 +17,7 @@
   "carpet.rule.explosionRayInit.desc": "固定设置爆炸射线初始强度随机乘数，范围为0到50之间(原版默认为0.7到1.3之间的随机值)，设为其余值即为原版默认情况",
 
   "carpet.rule.optimizeTntPushEntity.name": "优化爆炸推进实体",
-  "carpet.rule.optimizeTntPushEntity.desc": "优化了爆炸对大量重叠TNT以及生物实体的计算",
+  "carpet.rule.optimizeTntPushEntity.desc": "优化了爆炸对大量重叠TNT以及风弹的计算",
 
   "carpet.rule.optimizeExplosionItems.name": "优化爆炸生成掉落物",
   "carpet.rule.optimizeExplosionItems.desc": "优化了爆炸生成大量掉落物时的合并流程",
@@ -25,6 +25,6 @@
   "carpet.rule.anvilWallProtection.name": "铁砧墙保护",
   "carpet.rule.anvilWallProtection.desc": "阻止铁砧墙铁砧下落",
 
-  "carpet.rule.optimizeExplosion.name": "爆炸优化",
-  "carpet.rule.optimizeExplosion.desc": "优化了爆炸射线计算"
+  "carpet.rule.waterWallBlueIceProtection.name": "水墙防蓝冰",
+  "carpet.rule.waterWallBlueIceProtection.desc": "防止水与蓝冰接触生成脆冰"
 }
