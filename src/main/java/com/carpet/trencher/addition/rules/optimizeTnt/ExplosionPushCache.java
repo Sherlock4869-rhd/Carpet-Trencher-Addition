@@ -5,7 +5,7 @@ import net.minecraft.world.phys.Vec3;
 import java.util.HashMap;
 import java.util.Map;
 
-public class TntPushCache {
+public class ExplosionPushCache {
 
     private final Map<Vec3, Vec3> cache = new HashMap<>();
 

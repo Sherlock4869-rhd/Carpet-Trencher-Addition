@@ -2,7 +2,7 @@ package com.carpet.trencher.addition.helper.ServerExposion;
 
 import carpet.CarpetSettings;
 import com.carpet.trencher.addition.compat.TisCompat;
-import com.carpet.trencher.addition.rules.optimizeTnt.TntPushCache;
+import com.carpet.trencher.addition.rules.optimizeTnt.ExplosionPushCache;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.EntityTypeTags;
@@ -115,8 +115,8 @@ public final class ServerExplosionHelper {
         int z0 = Mth.floor(center.z - radius - 1.0);
         int z1 = Mth.floor(center.z + radius + 1.0);
 
-        TntPushCache tntCache = new TntPushCache();
-        TntPushCache windChargeCache = new TntPushCache();
+        ExplosionPushCache tntCache = new ExplosionPushCache();
+        ExplosionPushCache windChargeCache = new ExplosionPushCache();
 
         for (Entity entity : level.getEntities(this.source, new AABB( x0, y0, z0, x1, y1, z1))) {
 
@@ -152,7 +152,7 @@ public final class ServerExplosionHelper {
 
     }
 
-    private void optimizeTnt(PrimedTnt tnt, double distance, Vec3 center, TntPushCache tntPushCache) {
+    private void optimizeTnt(PrimedTnt tnt, double distance, Vec3 center, ExplosionPushCache tntPushCache) {
         Vec3 position = tnt.position();
         Vec3 push = tntPushCache.get(position);
         if (push == null) {
@@ -167,8 +167,8 @@ public final class ServerExplosionHelper {
         tnt.onExplosionHit(this.source);
     }
 
-    private void optimizeProjectile(Projectile projectile, double distance, Vec3 center, TntPushCache windChargePushCache) {
-        Vec3 position = projectile.position();
+    private void optimizeProjectile(Projectile projectile, double distance, Vec3 center, ExplosionPushCache windChargePushCache) {
+        Vec3 position = projectile.getEyePosition();
         Vec3 push = windChargePushCache.get(position);
 
         if (push == null) {
